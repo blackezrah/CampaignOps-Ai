@@ -9,7 +9,10 @@ import {
   Bell, 
   Search,
   Plus,
-  Bot
+  Bot,
+  AlertTriangle,
+  TrendingUp,
+  Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
@@ -22,6 +25,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { MOCK_INSIGHTS } from "@/lib/mockData";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -78,9 +90,59 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p className="text-xs text-muted-foreground mb-3">
               3 new optimization opportunities detected.
             </p>
-            <Button size="sm" variant="outline" className="w-full text-xs h-8 bg-background">
-              View Insights
-            </Button>
+            
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button size="sm" variant="outline" className="w-full text-xs h-8 bg-background">
+                  View Insights
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[400px] sm:w-[540px]">
+                <SheetHeader>
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-primary animate-pulse" />
+                    <SheetTitle>AI Optimization Insights</SheetTitle>
+                  </div>
+                  <SheetDescription>
+                    Real-time recommendations to improve your campaign performance.
+                  </SheetDescription>
+                </SheetHeader>
+                <div className="mt-6 space-y-4">
+                  {MOCK_INSIGHTS.map((insight) => (
+                    <div key={insight.id} className="p-4 rounded-lg border border-border bg-card hover:bg-accent/50 transition-colors">
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          {insight.type === 'warning' ? (
+                            <AlertTriangle className="w-4 h-4 text-orange-500" />
+                          ) : (
+                            <TrendingUp className="w-4 h-4 text-green-500" />
+                          )}
+                          <span className="font-medium text-sm">{insight.title}</span>
+                        </div>
+                        <span className={`text-xs px-2 py-1 rounded-full font-medium ${
+                          insight.impact === 'High' ? 'bg-primary/20 text-primary' : 'bg-muted text-muted-foreground'
+                        }`}>
+                          {insight.impact} Impact
+                        </span>
+                      </div>
+                      <p className="text-sm text-muted-foreground mb-3">
+                        {insight.description}
+                      </p>
+                      {insight.metric && (
+                        <div className="flex items-center gap-2 text-xs font-semibold border-t border-border/50 pt-2 mt-2">
+                          <span className="text-foreground">Projected Outcome:</span>
+                          <span className="text-primary">{insight.metric}</span>
+                        </div>
+                      )}
+                      <div className="flex gap-2 mt-3">
+                        <Button size="sm" variant="outline" className="w-full h-8 text-xs">Dismiss</Button>
+                        <Button size="sm" className="w-full h-8 text-xs">Apply Fix</Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
 
           <div className="flex items-center gap-3 px-2">

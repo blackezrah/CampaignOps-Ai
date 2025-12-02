@@ -38,6 +38,8 @@ export default function CampaignBuilderPage() {
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(1);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<{name: string, url: string, status: 'uploading' | 'done'}[]>([]);
+  const [uploadProgress, setUploadProgress] = useState(0);
   
   // Form State (Simplified for mockup)
   const [formData, setFormData] = useState({
@@ -84,6 +86,35 @@ export default function CampaignBuilderPage() {
         description: "Generated optimal campaign structure based on your objective.",
       });
     }, 1500);
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const file = files[0];
+    const newFile = {
+      name: file.name,
+      url: URL.createObjectURL(file),
+      status: 'uploading' as const
+    };
+
+    setUploadedFiles(prev => [...prev, newFile]);
+    
+    // Simulate upload progress
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 10;
+      setUploadProgress(progress);
+      if (progress >= 100) {
+        clearInterval(interval);
+        setUploadedFiles(prev => prev.map(f => f.name === file.name ? {...f, status: 'done'} : f));
+        toast({
+          title: "File Uploaded",
+          description: `${file.name} has been successfully added to your creative library.`,
+        });
+      }
+    }, 200);
   };
 
   return (
@@ -251,7 +282,13 @@ export default function CampaignBuilderPage() {
 
                   <div className="space-y-2">
                     <Label>Creative Assets</Label>
-                    <div className="border-2 border-dashed border-muted-foreground/20 rounded-lg p-8 text-center hover:bg-muted/5 transition-colors cursor-pointer">
+                    <div className="border-2 border-dashed border-muted-foreground/20 rounded-lg p-8 text-center hover:bg-muted/5 transition-colors relative">
+                      <input 
+                        type="file" 
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                        onChange={handleFileUpload}
+                        accept="image/*,video/*"
+                      />
                       <div className="flex flex-col items-center gap-2">
                         <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
                           <span className="text-xl">+</span>
@@ -260,6 +297,30 @@ export default function CampaignBuilderPage() {
                         <p className="text-xs text-muted-foreground">Drag & drop supported</p>
                       </div>
                     </div>
+
+                    {/* Uploaded Files List */}
+                    {uploadedFiles.length > 0 && (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
+                        {uploadedFiles.map((file, idx) => (
+                          <div key={idx} className="relative group rounded-lg overflow-hidden border border-border/50 aspect-video bg-muted">
+                             {file.status === 'uploading' && (
+                               <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-10">
+                                 <div className="w-full max-w-[80%] space-y-2">
+                                   <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
+                                     <div className="h-full bg-primary transition-all duration-200" style={{ width: `${uploadProgress}%` }}></div>
+                                   </div>
+                                   <p className="text-xs text-center text-muted-foreground">Uploading...</p>
+                                 </div>
+                               </div>
+                             )}
+                             <img src={file.url} alt={file.name} className="w-full h-full object-cover" />
+                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
+                               <p className="text-xs text-white truncate w-full">{file.name}</p>
+                             </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               )}
