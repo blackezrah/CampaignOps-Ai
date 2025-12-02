@@ -1,0 +1,99 @@
+You are tasked with building a full-stack, AI-driven digital marketing campaign management web application called "CampaignOps AI". Follow these instructions **exactly** — do not skip, assume, or simplify anything. Produce all code, folder structure, configuration files, and documentation required for a functional web application.
+
+---
+
+### **Step 1 — Project Scaffold**
+- Generate a full-stack project scaffold.
+- Frontend: React (latest stable version).
+- Backend: Node.js with Express (or Python/Flask if you prefer, but Node.js preferred).
+- Database: PostgreSQL for structured data; Redis for caching.
+- Include folder structure for frontend, backend, database scripts, and Dockerfile.
+- Include a README with setup instructions.
+- Do not add features yet — only scaffold.
+
+---
+
+### **Step 2 — Authentication & User Management**
+- Implement secure login and registration endpoints (JWT or OAuth2).
+- Roles: admin, manager, viewer.
+- Backend: secure password hashing, login/logout endpoints.
+- Frontend: login page, role-based routing, dashboards for each role.
+- Include comments for all code.
+
+---
+
+### **Step 3 — Campaign Builder**
+- Users can create campaigns with:
+  - Name, type (lead gen, awareness, etc.), monthly budget, start/end dates.
+  - Regions (allow multiple), audience segments (age, interests, custom segments).
+  - Brand messaging, creatives (image, text, video links).
+- Enforce strict naming conventions and budget validation.
+- Backend: APIs to store and retrieve campaign data in PostgreSQL.
+- Frontend: form to create/edit campaigns.
+- Include validation and error handling.
+- Comment all code.
+
+---
+
+### **Step 4 — Campaign Automation & Hygiene**
+- Automatically structure campaigns for multiple ad platforms (Facebook, Google Ads, LinkedIn).
+- Map audiences, allocate budgets, and apply naming conventions.
+- Backend flags inconsistencies, missing assets, misconfigurations.
+- Include scheduling engine for campaign launches and optimization.
+- Frontend dashboard to show flagged issues and schedule status.
+
+---
+
+### **Step 5 — Analytics & Reporting**
+- Track campaign performance: CTR, conversions, spend, ROI.
+- Store historical metrics in PostgreSQL.
+- Use Redis caching for performance.
+- Frontend: interactive charts, tables, KPI dashboards.
+- Export reports to PDF and CSV.
+
+---
+
+### **Step 6 — AI Insights & Recommendations**
+- Backend analyzes campaigns and generates actionable recommendations:
+  - Budget reallocation, audience adjustment, creative optimization.
+- Display AI-driven business summaries on frontend dashboards.
+- Stub ML/LLM integration for now, with comments showing how to replace with real models.
+- Include reasoning/explanation for each recommendation.
+
+---
+
+### **Step 7 — Ad Platform API Integrations**
+- Securely connect to ad platform APIs (Facebook Ads, Google Ads, LinkedIn Ads).
+- Backend endpoints to create, monitor, and fetch campaigns.
+- Frontend displays live platform data for each campaign.
+- Include secure API key management.
+
+---
+
+### **Step 8 — Testing & CI/CD**
+- Write unit tests for backend endpoints and frontend components.
+- Include test scripts in package.json or equivalent.
+- Add CI/CD configuration for deployment on Replit.
+- Ensure Dockerfile supports containerized deployment.
+- Include clear comments.
+
+---
+
+### **Step 9 — Final Review & Cleanup**
+- Review all code for accuracy and adherence to specification.
+- Remove unused scaffold code.
+- Ensure app runs fully on local Replit environment.
+- Include inline comments and documentation for clarity.
+
+---
+
+### **Output Requirements**
+- Generate complete folder/file structure with all code.
+- Include database setup scripts, Dockerfile, README, and dependencies.
+- Code must be modular, scalable, and clean.
+- Comment every function and module.
+- Strictly adhere to all instructions above — do not simplify, skip, or assume missing features.
+
+---
+
+**Start by generating the complete project scaffold (Step 1), then progressively generate functional code for all steps. Wait for my confirmation after each step if needed before proceeding.**
