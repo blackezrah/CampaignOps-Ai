@@ -13,57 +13,47 @@ import SettingsPage from "@/pages/SettingsPage";
 import NotFound from "@/pages/not-found";
 import { useEffect } from "react";
 
-// Protected Route Wrapper
-function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
-  const { user, isLoading } = useAuth();
-  const [location, setLocation] = useLocation();
-
-  useEffect(() => {
-    if (!isLoading && !user) {
-      setLocation("/login");
-    }
-  }, [user, isLoading, setLocation]);
-
-  if (isLoading || !user) return null; // Or a loading spinner
-
-  return (
-    <Layout>
-      <Component />
-    </Layout>
-  );
-}
 
 function Router() {
-  const { user } = useAuth();
   const [location, setLocation] = useLocation();
 
-  // Redirect from root to dashboard or login
+  // Redirect from root to dashboard
   useEffect(() => {
     if (location === "/") {
-      setLocation(user ? "/dashboard" : "/login");
+      setLocation("/dashboard");
     }
-  }, [location, user, setLocation]);
+  }, [location, setLocation]);
 
   return (
     <Switch>
       <Route path="/login" component={LoginPage} />
       
       <Route path="/dashboard">
-        <ProtectedRoute component={DashboardPage} />
+        <Layout>
+          <DashboardPage />
+        </Layout>
       </Route>
       
       <Route path="/campaigns">
-        <ProtectedRoute component={CampaignsPage} />
+        <Layout>
+          <CampaignsPage />
+        </Layout>
       </Route>
       <Route path="/campaigns/new">
-        <ProtectedRoute component={CampaignBuilderPage} />
+        <Layout>
+          <CampaignBuilderPage />
+        </Layout>
       </Route>
       
       <Route path="/analytics">
-        <ProtectedRoute component={AnalyticsPage} />
+        <Layout>
+          <AnalyticsPage />
+        </Layout>
       </Route>
       <Route path="/settings">
-        <ProtectedRoute component={SettingsPage} />
+        <Layout>
+          <SettingsPage />
+        </Layout>
       </Route>
 
       <Route component={NotFound} />
