@@ -92,7 +92,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-sm font-medium truncate">{user?.name}</p>
               <p className="text-xs text-muted-foreground truncate capitalize">{user?.role}</p>
             </div>
-            <Button variant="ghost" size="icon" onClick={logout} className="h-8 w-8 text-muted-foreground hover:text-destructive">
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive">
               <LogOut className="w-4 h-4" />
             </Button>
           </div>

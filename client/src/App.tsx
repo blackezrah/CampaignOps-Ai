@@ -4,7 +4,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Layout } from "@/components/layout/Layout";
-import LoginPage from "@/pages/LoginPage";
 import DashboardPage from "@/pages/DashboardPage";
 import CampaignsPage from "@/pages/CampaignsPage";
 import CampaignBuilderPage from "@/pages/CampaignBuilderPage";
@@ -26,7 +25,6 @@ function Router() {
 
   return (
     <Switch>
-      <Route path="/login" component={LoginPage} />
       
       <Route path="/dashboard">
         <Layout>
